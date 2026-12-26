@@ -830,7 +830,7 @@
        <div class="border-t border-black pt-7">
         <p data-template-id="contact-note" class="canva-text max-w-xl text-lg leading-8" style="color: rgb(51, 49, 46); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.6;">For questions, collaborations, or thoughtful conversations about your wellness journey, send us an email and we will be in touch soon.</p>
         <div data-template-id="contact-form-card" class="canva-card mt-10 rounded-2xl border border-black/10 bg-[#faf9f5] p-6 shadow-[0_8px_20px_rgba(59,57,55,.08)] md:p-8" style="background: rgb(250, 249, 245);">
-         <form id="contact-form" class="space-y-5" novalidate="">
+         <form id="contact-form" class="space-y-5" action="https://formspree.io/f/xqpbwbrq" method="POST" novalidate="">
           <div><label data-template-id="contact-name-label" class="canva-text mb-2 block text-xs font-bold uppercase tracking-[.14em]" for="contact-name" style="color: rgb(105, 102, 95); font-weight: 700; font-style: normal; font-size: 12px; letter-spacing: 0.1rem;">Name <span style="color:#dc2626" aria-hidden="true">*</span></label> <input id="contact-name" name="name" type="text" autocomplete="name" required="" class="canva-input focus-ring w-full rounded-sm border border-black/20 bg-transparent px-4 py-3" aria-describedby="contact-form-status">
           </div>
           <div><label data-template-id="contact-email-form-label" class="canva-text mb-2 block text-xs font-bold uppercase tracking-[.14em]" for="contact-form-email" style="color: rgb(105, 102, 95); font-weight: 700; font-style: normal; font-size: 12px; letter-spacing: 0.1rem;">Email <span style="color:#dc2626" aria-hidden="true">*</span></label> <input id="contact-form-email" name="email" type="email" autocomplete="email" required="" class="canva-input focus-ring w-full rounded-sm border border-black/20 bg-transparent px-4 py-3" aria-describedby="contact-form-status">
@@ -1339,31 +1339,47 @@
       const contactForm = document.getElementById("contact-form");
       const formStatus = document.getElementById("contact-form-status");
       const submitButton = contactForm.querySelector('button[type="submit"]');
-      const dataHandler = { onDataChanged() {} };
-      window.dataSdk.init(dataHandler);
       contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
-        const selectedServices = [...document.querySelectorAll('input[name="services_needed"]:checked')];
+        const selectedServices = [...contactForm.querySelectorAll('input[name="services_needed"]:checked')];
         if (!selectedServices.length) {
           formStatus.textContent = "Please select at least one service.";
           return;
         }
+
         submitButton.disabled = true;
         formStatus.textContent = "Sending your note…";
-        const result = await window.dataSdk.create({
-          name: document.getElementById("contact-name").value.trim(),
-          email: document.getElementById("contact-form-email").value.trim(),
-          services_needed: [...document.querySelectorAll('input[name="services_needed"]:checked')].map((input) => input.value).join(", "),
-          additional_info: document.getElementById("contact-additional-info").value.trim(),
-          submitted_at: new Date().toISOString()
-        });
-        submitButton.disabled = false;
-        if (result.isOk) {
-          formStatus.textContent = "Thank you — your note has been received.";
-          contactForm.reset();
-        } else {
-          formStatus.textContent = "We couldn't send that just now. Please try again or email us directly.";
+        try {
+          const formData = new FormData(contactForm);
+          formData.set("services_needed", selectedServices.map((input) => input.value).join(", "));
+          formData.set("_subject", "New website inquiry — Hope’s Holistic Haven");
+          formData.set("_replyto", document.getElementById("contact-form-email").value.trim());
+          formData.set("submitted_at", new Date().toISOString());
+
+          const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+
+          if (response.ok) {
+            formStatus.textContent = "Thank you — your note has been received.";
+            contactForm.reset();
+          } else {
+            let errorMessage = "We couldn't send that just now. Please try again or email us directly.";
+            try {
+              const result = await response.json();
+              if (result.errors?.length) {
+                errorMessage = result.errors.map((error) => error.message).join(" ");
+              }
+            } catch (_) {}
+            formStatus.textContent = errorMessage;
+          }
+        } catch (error) {
+          formStatus.textContent = "We couldn't connect to the inquiry form. Please try again or email us directly.";
+        } finally {
+          submitButton.disabled = false;
         }
       });
     });
