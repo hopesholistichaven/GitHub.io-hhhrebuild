@@ -1002,6 +1002,7 @@
 
       const blogCollectionPanels = [...document.querySelectorAll(".blog-collection-panel")];
       const blogSearch = document.getElementById("blog-search");
+      const blogSearchLabel = document.querySelector('label[for="blog-search"]');
       const blogSearchStatus = document.getElementById("blog-search-status");
       const blogPageTitle = document.getElementById("blog-page-title");
       const blogPageCopy = document.querySelector('[data-template-id="blog-page-copy"]');
@@ -1025,6 +1026,8 @@
         });
         const content = blogCollectionContent[activeBlogCollection];
         if (blogPageTitle) blogPageTitle.textContent = content.title;
+        if (blogSearchLabel) blogSearchLabel.textContent = activeBlogCollection === "kitchen" ? "SEARCH RECIPES" : "SEARCH ARTICLES";
+        if (blogSearch) blogSearch.setAttribute("aria-label", activeBlogCollection === "kitchen" ? "Search recipes" : "Search articles");
         if (blogPageCopy) blogPageCopy.textContent = content.copy;
         applyBlogSearch();
       };
