@@ -1172,7 +1172,7 @@
       document.querySelectorAll(".shop-add-to-cart").forEach((button) => {
         button.addEventListener("click", () => {
           const card = button.closest(".shop-product-card");
-          addToCart({ name: card.dataset.name, price: Number(card.dataset.price), image: card.dataset.image, description: card.dataset.description }, 1);
+          addToCart({ name: card.dataset.name, price: Number(card.dataset.price), priceId: card.dataset.priceId || "", image: card.dataset.image, description: card.dataset.description }, 1);
         });
       });
 
@@ -1187,7 +1187,7 @@
 
       shopModalAdd.addEventListener("click", () => {
         if (activeModalProduct) {
-          addToCart({ name: activeModalProduct.dataset.name, price: Number(activeModalProduct.dataset.price), image: activeModalProduct.dataset.image, description: activeModalProduct.dataset.description }, modalQty);
+          addToCart({ name: activeModalProduct.dataset.name, price: Number(activeModalProduct.dataset.price), priceId: activeModalProduct.dataset.priceId || "", image: activeModalProduct.dataset.image, description: activeModalProduct.dataset.description }, modalQty);
           closeShopModal();
         }
       });
