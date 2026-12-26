@@ -167,6 +167,7 @@
     .service-booking-card { position:relative; width:min(100%,38rem); max-height:calc(100vh - 2.5rem); overflow-y:auto; border-radius:1.25rem; background:#faf9f5; padding:clamp(1.5rem,4vw,2.5rem); box-shadow:0 24px 70px rgba(0,0,0,.28); }
     .service-booking-close { position:absolute; top:1rem; right:1rem; display:grid; width:2.5rem; height:2.5rem; place-items:center; border:1px solid rgba(0,0,0,.2); border-radius:50%; background:transparent; color:#111; font-size:1.4rem; cursor:pointer; }
     .service-booking-card h2 { max-width:calc(100% - 2.5rem); margin:0 0 1.2rem; color:#171513; font-family:"Fraunces",serif; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.08; }
+    .service-booking-expectations-label { margin:0 0 .45rem; color:#171513; font-size:.82rem; font-weight:700; letter-spacing:.04em; }
     .service-booking-card ul { margin:0 0 1.5rem; padding-left:1.25rem; color:#56534e; line-height:1.7; }
     .service-booking-card li { padding-left:.2rem; margin:.35rem 0; }
     .service-booking-card label { display:block; margin:1rem 0 .45rem; color:#69665f; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
@@ -253,7 +254,7 @@
         </div><a data-template-id="resources-link" class="canva-link focus-ring rounded-sm text-sm font-bold uppercase tracking-[.12em]" href="#services-categories" style="color: rgb(17, 17, 17); font-weight: 700; font-style: normal; font-size: 16px;">Explore service categories →</a>
        </div>
        <div id="services-categories" class="services-grid mt-10" role="region" aria-label="Our service categories" aria-roledescription="carousel" tabindex="0">
-         <a href="mind-body-medicine.html" class="canva-card feature-card service-card-link">
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-1" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/3865680/pexels-photo-3865680.jpeg" alt="Hands holding a warm cup beside a journal and fresh herbs, representing mindful self-care.">
           </div>
@@ -262,8 +263,8 @@
            <p data-template-id="resource-copy-1" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">Supportive guidance for ritual, reflection, and emotional well-being.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
-         <a href="clinical-hypnosis.html" class="canva-card feature-card service-card-link">
+         </div>
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-2" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/8349085/pexels-photo-8349085.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A person in meditation with eyes closed, resting in a quiet indoor space.">
           </div>
@@ -272,8 +273,8 @@
            <p data-template-id="resource-copy-2" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">A focused setting for guided reflection and supportive personal exploration.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
-         <a href="sound-healing.html" class="canva-card feature-card service-card-link">
+         </div>
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-3" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/6997978/pexels-photo-6997978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A meditative session with singing bowls creating a soothing sound-healing experience.">
           </div>
@@ -282,8 +283,8 @@
            <p data-template-id="resource-copy-3" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">Sound Bowl Therapy offered in a calm, sound-centered experience.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
-         <a href="yoga-meditation.html" class="canva-card feature-card service-card-link">
+         </div>
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-4" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/5163838/pexels-photo-5163838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A woman practicing yoga and meditation outdoors in a peaceful green setting.">
           </div>
@@ -292,8 +293,8 @@
            <p data-template-id="resource-copy-4" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">No yoga or meditation services are confirmed in the current offering list.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
-         <a href="herbal-wellness.html" class="canva-card feature-card service-card-link">
+         </div>
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-5" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/5480158/pexels-photo-5480158.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Fresh herbs and natural botanicals being prepared for holistic wellness use.">
           </div>
@@ -302,8 +303,8 @@
            <p data-template-id="resource-copy-5" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">No herbal services or products are confirmed in the current offering list.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
-         <a href="grief-end-of-life-support.html" class="canva-card feature-card service-card-link">
+         </div>
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-6" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/4584663/pexels-photo-4584663.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A comforting support moment between two people during a difficult life transition.">
           </div>
@@ -312,8 +313,8 @@
            <p data-template-id="resource-copy-6" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">Compassionate care for transitions, remembrance, and sacred endings.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
-         <a href="workshops-retreats.html" class="canva-card feature-card service-card-link">
+         </div>
+         <div class="canva-card feature-card service-card-link">
           <div class="feature-image-wrap aspect-[4/3]">
            <img data-template-id="resource-image-7" class="canva-image h-full w-full object-cover" loading="lazy" src="https://images.pexels.com/photos/7596882/pexels-photo-7596882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A group meditation in a bright room, celebrating shared practice and reflection.">
           </div>
@@ -322,7 +323,7 @@
            <p data-template-id="resource-copy-7" class="canva-text mt-3 max-w-sm text-sm leading-6" style="color: rgb(86, 83, 78); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.6;">A place for the Mix and Match offering and future group experiences.</p>
            <button type="button" class="service-card-action" aria-haspopup="dialog">Book An Appointment →</button>
           </div>
-         </a>
+         </div>
        </div>
        <div class="services-controls" aria-label="Service category controls">
         <button id="services-prev" class="services-control" type="button" aria-label="Previous service categories">←</button>
@@ -1460,6 +1461,7 @@
       <button type="button" id="service-booking-close" class="service-booking-close" aria-label="Close appointment request">×</button>
       <p class="eyebrow" style="margin:0 0 .65rem;color:#ef4f32;font-size:.72rem;font-weight:700;letter-spacing:.14em;">APPOINTMENT REQUEST</p>
       <h2 id="service-booking-title"></h2>
+      <p class="service-booking-expectations-label">What to Expect:</p>
       <ul id="service-booking-expectations"></ul>
       <form id="service-booking-form" action="https://formspree.io/f/xqpbwbrq" method="POST">
         <input type="hidden" name="request_type" value="Appointment request">
