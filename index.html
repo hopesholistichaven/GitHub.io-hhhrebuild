@@ -11,7 +11,7 @@
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; color:var(--ink); background:var(--cream); font-family:"DM Sans",sans-serif; overflow-x:hidden; }
-    .site-shell { width:100%; overflow-x:hidden; }
+    .site-shell { width:100%; overflow-x:clip; }
     .brand-serif { font-family:"Fraunces",serif; }
     .focus-ring:focus-visible { outline:3px solid var(--signal); outline-offset:4px; }
     .site-nav { border-bottom:1px solid transparent; background:#f8dfe4 !important; backdrop-filter:none; border-radius:0 0 1.25rem 1.25rem; transition:background .3s ease, border-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease; }
@@ -45,9 +45,32 @@
     .services-page, .blog-page, .about-subpage { display:none; background:#f7f2f0; }
     .services-page { display:none; }
     .routed-page-inner { max-width:1200px; margin:0 auto; }
-    .about-dropdown { position:relative; }
-    .about-dropdown-menu { display:none; position:absolute; left:0; top:calc(100% + .75rem); min-width:15rem; padding:.5rem; border:1px solid var(--line); border-radius:1rem; background:#faf9f5; box-shadow:0 18px 35px rgba(59,57,55,.14); }
+    /* Keep the navigation and its menus above the hero/video stacking context. */
+    header { position:relative; z-index:100 !important; }
+    .site-nav { position:relative; z-index:101; overflow:visible; }
+    .site-nav > div { overflow:visible; }
+    .about-dropdown { position:relative; z-index:102; }
+    .about-dropdown:hover, .about-dropdown:focus-within, .about-dropdown.is-open { z-index:110; }
+    .about-dropdown-menu { display:none; position:absolute; left:0; top:100%; z-index:120; min-width:15rem; padding:.5rem; border:1px solid var(--line); border-radius:1rem; background:#faf9f5; box-shadow:0 18px 35px rgba(59,57,55,.14); }
+    .about-dropdown-menu::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:.65rem; }
     .about-dropdown:hover .about-dropdown-menu, .about-dropdown:focus-within .about-dropdown-menu, .about-dropdown.is-open .about-dropdown-menu { display:block; }
+    /* Small downward indicators beside the four primary navigation labels. */
+    .site-nav [data-template-id="nav-about"]::after,
+    .site-nav [data-template-id="nav-services"]::after,
+    .site-nav [data-template-id="nav-shop"]::after,
+    .site-nav [data-template-id="nav-blog"]::after {
+      content:""; display:inline-block; width:.42rem; height:.42rem; margin-left:.45rem;
+      border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+      transform:translateY(-.12rem) rotate(45deg); opacity:.8;
+    }
+    .site-nav [data-template-id="mobile-nav-about"]::after,
+    .site-nav [data-template-id="mobile-nav-services"]::after,
+    .site-nav [data-template-id="mobile-nav-shop"]::after,
+    .site-nav [data-template-id="mobile-nav-blog"]::after {
+      content:""; display:inline-block; width:.42rem; height:.42rem; margin-left:.55rem;
+      border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+      transform:translateY(-.12rem) rotate(45deg); opacity:.8;
+    }
     .about-dropdown-menu a { display:block; padding:.75rem .85rem; border-radius:.6rem; }
     .about-dropdown-menu a:hover, .about-dropdown-menu a:focus-visible { background:#f1e8e4; }
     body.route-blog main > section:not(#blog-page), body.route-about-who main > section:not(#about-who-page), body.route-about-founder main > section:not(#about-founder-page), body.route-about-hope main > section:not(#about-hope-page), body.route-about-eileen main > section:not(#about-eileen-page), body.route-the-haven main > section:not(#the-haven) { display:none; }
